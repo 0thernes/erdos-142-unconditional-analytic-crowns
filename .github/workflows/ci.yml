@@ -1,0 +1,69 @@
+name: CI — Zero-Mathlib Lean 4.36.0 + leanchecker --fresh + Zero-Float Oracle
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  oracle-and-analytic-lean:
+    name: Zero-Float Oracle + Pillars 1–4 (Regularity, Roth/Behrend, Dec2026/F7 U4, Erdos #160)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build Pillars 1–4 (0 warnings, autoImplicit=false, zero Mathlib)
+        run: |
+          lake build UncondCrowns.RatCore \
+            UncondCrowns.SzemerediRegularityAndRemoval \
+            UncondCrowns.QuantitativeRothAndBehrend \
+            UncondCrowns.Dec2026PreprintsAndF7U4 \
+            UncondCrowns.Erdos160SubSqrtColoring \
+            UncondCrowns.ExactOpenExtremalsAndRecords \
+            UncondCrowns.PaleyColorCore \
+            UncondCrowns.HeisF5Core \
+            UncondCrowns.HeisF5CertData
+      - name: Run AST-audited zero-float oracle + live tamper test
+        run: python3 scripts/verify_uncond_crowns.py --tamper-test
+
+  full-build-axioms-and-leanchecker:
+    name: Full 5-Pillar Build (incl. Heis_3(F_5)=25 & Paley 449..521) + VerifyAxioms + leanchecker --fresh
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build entire UncondCrowns, Challenge, Solution, and VerifyAxioms
+        run: lake build UncondCrowns Challenge Solution VerifyAxioms
+      - name: Audit #print axioms strictly within [propext, Classical.choice, Quot.sound]
+        run: |
+          lake env lean VerifyAxioms.lean > /tmp/axioms_out.txt
+          cat /tmp/axioms_out.txt
+          python3 -c '
+          import re
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          txt = open("/tmp/axioms_out.txt", encoding="utf-8").read()
+          matches = re.findall(r"\x27([^\x27]+)\x27\s+(?:depends on axioms:\s*\[([^\]]*)\]|(does not depend on any axioms))", txt, re.S)
+          assert len(matches) == 50, f"Expected 50 audited declarations, got {len(matches)}"
+          for name, ax_str, no_ax in matches:
+              if not no_ax:
+                  axs = {a.strip() for a in ax_str.split(",") if a.strip()}
+                  bad = axs - allowed
+                  assert not bad, f"Disallowed axioms {bad} in {name}"
+          ref = open("audit_artifacts/verify_axioms_output.txt", encoding="utf-8").read().replace("\r\n", "\n").strip()
+          cur = txt.replace("\r\n", "\n").strip()
+          assert cur == ref, "Axiom output drifted from audit_artifacts/verify_axioms_output.txt!"
+          print(f"AXIOM_AUDIT_PASS: {len(matches)}/50 audited decls strictly <= {sorted(allowed)} (verbatim match)")
+          '
+      - name: Independent kernel verification (leanchecker --fresh Solution replays full UncondCrowns + Challenge + Solution)
+        run: |
+          lake env leanchecker --fresh Solution
+          lake env leanchecker UncondCrowns
+      - name: Verify SHA-256 manifest
+        run: sha256sum -c CHECKSUMS.sha256

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "Unconditional Analytic, Preprint, Sub-Square-Root, and Exact Extremal Crowns for Erdős Problem #142 in Zero-Mathlib Lean 4"
+message: "If you use this Lean 4.36.0 formalization, exact oracle, or white paper, please cite it using the metadata below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-23"
+license: Apache-2.0
+repository-code: "https://github.com/0thernes/erdos-142-unconditional-analytic-crowns"
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+    website: "https://0thernes.art"
+keywords:
+  - "Erdos Problem 142"
+  - "Erdos Problem 160"
+  - "Szemeredi Regularity Lemma"
+  - "Roth theorem"
+  - "Behrend construction"
+  - "Bertrand postulate"
+  - "Gowers U4 norm"
+  - "Heisenberg group"
+  - "Paley graphs"
+  - "Shannon capacity"
+  - "Maker-Breaker games"
+  - "Lean 4"
+  - "formal verification"

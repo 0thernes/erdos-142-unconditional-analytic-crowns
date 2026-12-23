@@ -1,0 +1,68 @@
+'UncondCrowns.RegularityAndRemoval.szemeredi_weighted_regularity_lemma' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UncondCrowns.RegularityAndRemoval.triangle_counting_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.RegularityAndRemoval.ruzsa_szemeredi_triangle_removal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UncondCrowns.RegularityAndRemoval.solymosi_2d_corners_abelian_sublinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UncondCrowns.RegularityAndRemoval.solymosi_2d_corners_cyclic_sublinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UncondCrowns.RegularityAndRemoval.solymosi_2d_corners_grid_sublinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UncondCrowns.RegularityAndRemoval.roth_3ap_all_abelian_sublinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UncondCrowns.RegularityAndRemoval.roth_3ap_integers_sublinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UncondCrowns.QuantRoth.behrend_sphere_3ap_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.QuantRoth.behrend_1946_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.QuantRoth.roth_density_increment_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.QuantRoth.quantitative_roth_loglog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.QuantRoth.quantitative_roth_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.Dec2026AndF7.leng_milicevic_sifting_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.Dec2026AndF7.cushman_glidewell_square_energy_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UncondCrowns.Dec2026AndF7.rudin_energy_to_card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.Dec2026AndF7.rudin_sqrt_from_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.Dec2026AndF7.congruum_div_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.Dec2026AndF7.gvn_5ap_u4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.Dec2026AndF7.f7_5ap_gvn_u4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.Dec2026AndF7.f7_cubic_trilinear_polarization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.Erdos160.exists_irreducible_cubic_fp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.Erdos160.shidong_27p_coloring_no_abba' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.Erdos160.dyadic_bucket_behrend_only_abba' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.Erdos160.erdos160_prime_product_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.Erdos160.primorial_le_pow4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.Erdos160.legendre_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.Erdos160.bertrand_postulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.Erdos160.erdos160_all_N_quarter_plus_little_o' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.ExactExtremals.exact_r3_prog_heis_f5_eq_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.ExactExtremals.exact_3d_corners_z3_eq_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.ExactExtremals.exact_maker_breaker_4ap_mf_eq_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UncondCrowns.ExactExtremals.paley_449_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.ExactExtremals.paley_457_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.ExactExtremals.paley_461_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.ExactExtremals.paley_509_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.ExactExtremals.paley_521_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.ExactExtremals.shannon_c4k1_d4_infinite_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.ExactExtremals.c69_shannon_d8_world_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.ExactExtremals.c73_shannon_d8_world_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.ExactExtremals.c77_shannon_d8_world_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncondCrowns.uncond_crowns_master_summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C8' depends on axioms: [propext, Classical.choice, Quot.sound]

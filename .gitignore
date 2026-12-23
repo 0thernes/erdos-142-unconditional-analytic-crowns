@@ -1,0 +1,10 @@
+.lake/
+paper/build/
+__pycache__/
+*.pyc
+*.log
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk

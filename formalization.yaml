@@ -1,0 +1,28 @@
+schema_version: "1.2"
+id: erdos-142-unconditional-analytic-crowns
+title: "Unconditional Analytic, Preprint, Sub-Square-Root, and Exact Extremal Crowns for Erdős Problem #142 in Zero-Mathlib Lean 4"
+author:
+  name: Alexander Stephen Donahue
+  orcid: 0009-0006-8168-9648
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+  email: 0_0@0thernes.art
+  url: https://0thernes.art
+  github: https://github.com/0thernes
+license: Apache-2.0
+lean:
+  toolchain: leanprover/lean4:v4.36.0
+  mathlib: false
+  auto_implicit: false
+  warning_as_error: true
+  root_targets:
+    - UncondCrowns
+    - VerifyAxioms
+    - Solution
+  allowed_axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  leanchecker_fresh: true
+epistemic_status:
+  erdos_142_open: true
+  scope: "Five zero-Mathlib pure-kernel Lean 4.36.0 theorem pillars: (1) Szemerédi Weighted Regularity, Ruzsa–Szemerédi Triangle Removal, Solymosi 2D Corners, and Qualitative Roth; (2) Quantitative Roth r₃(N) ≤ 2080 N / log₂ log₂ N and Behrend 1946 lower bound; (3) Dec 2026 preprint formalizations and 5-AP U⁴ GvN over 𝔽₇ⁿ; (4) Bertrand's Postulate and unconditional Erdős #160 h(N) ≤ N^{1/4 + ε} for all N; (5) exact r₃^{prog}(Heis₃(𝔽₅)) = 25, exact c₃(ℤ/3ℤ) = 18, exact M_MF(4) = 13, 5 Paley–Sárközy closures 449..521, all-C_{4k+1} D=4 Shannon capacity infinite family, and C₆₉/C₇₃/C₇₇ D=8 world records. Erdős Problem #142 itself remains OPEN."

@@ -1,0 +1,310 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\setlength{\emergencystretch}{2em}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_\do\.\do\/}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Heis}{\mathrm{Heis}_3}
+\newcommand{\us}{\_\allowbreak}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+
+\title[Unconditional Analytic and Extremal Crowns for Erd\H{o}s \#142]{Unconditional Analytic, Preprint, Sub-Square-Root,\\and Exact Extremal Crowns for Erd\H{o}s Problem \#142\\in Zero-Mathlib Lean~4}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Release \code{v1.0.0}: \url{https://github.com/0thernes/erdos-142-unconditional-analytic-crowns}. Code licensed under Apache-2.0; manuscript under CC-BY-4.0. This preprint has not undergone external peer review.}
+
+\subjclass[2020]{Primary 11B30, 11B25, 05D10; Secondary 05C35, 05C57, 68V20, 94A24}
+\keywords{Erd\H{o}s Problem \#142, Erd\H{o}s Problem \#160, Szemer\'edi Regularity Lemma, Roth's theorem, Behrend's construction, Bertrand's postulate, Gowers $U^4$ norm, Heisenberg group, Paley graphs, Shannon capacity, Maker--Breaker games, Lean~4}
+
+\begin{document}
+
+\begin{abstract}
+We present a self-contained Lean~4.36.0 formalization built entirely without Mathlib (20~files, 20{,}179~lines, 528~theorems, 639~definitions, zero \code{sorry}, zero \code{native\us decide}, and 50~declarations independently audited via \code{\#print axioms} and \code{leanchecker --fresh}) establishing five unconditional mathematical pillars across six active research frontiers surrounding Erd\H{o}s Problem~\#142:
+(1)~an unconditional, zero-Mathlib proof of the weighted Szemer\'edi Regularity Lemma, Triangle Counting Lemma, Ruzsa--Szemer\'edi Triangle Removal Lemma, Solymosi's 2D Corners Theorem (over arbitrary finite abelian groups, cyclic groups, and integer grids), and Roth's qualitative 3-AP theorem;
+(2)~an unconditional quantitative Roth upper bound $|A|\lfloor\log_2\lfloor\log_2 N\rfloor\rfloor \le 2080 N$ ($\forall N \ge 1$) constructed via exact stereographic Gaussian-rational $2^k$-th roots of unity, paired with Behrend's 1946 sphere lower bound $N \le |A|\cdot 2^{4\lfloor\sqrt{\log_2 N}\rfloor+3}\lfloor\sqrt{\log_2 N}\rfloor$ ($\forall N \ge 16$);
+(3)~formalizations of additive-combinatorial sifting, square additive-energy identities, the classical congruum divisibility $24 \mid d$, an exact cyclotomic ring $\Z[\zeta_7]$, and the 5-AP $U^4$ Generalized von Neumann inequality over arbitrary finite abelian groups with invertible $2,3$ and over $\F_7^n$;
+(4)~a zero-Mathlib formalization of Erd\H{o}s's elementary proof of Bertrand's Postulate combined with $\F_p$ irreducible cubic norm colorings and dyadic-bucket Behrend elimination to prove unconditionally that Erd\H{o}s Problem~\#160 admits sub-square-root colorings $h(N) \le N^{1/4+\varepsilon}$ for every rational $\varepsilon = 1/q > 0$ and all sufficiently large~$N$; and
+(5)~exact kernel-certified extremals closing previously open brackets and establishing new records: exact non-abelian $r_3^{\mathrm{prog}}(\Heis(\F_5)) = 25$ (closing the $25 \le r_3^{\mathrm{prog}} \le 30$ bracket from our prior work), exact 3D corners $c_3(\Z/3\Z) = 18$, exact 4-AP Maker--Breaker threshold $M_{\mathrm{MF}}(4) = 13$, five consecutive Paley--S\'ark\"ozy exact closures crossing $p=500$ ($p \in \{449, 457, 461, 509, 521\}$ via literal-tree base-16 packed coloring refutation streams), a unified $D=4$ Shannon capacity infinite family for \emph{all} odd cycles $C_{4k+1}$ ($k \ge 4$), and three $D=8$ cycle packing records ($C_{69}, C_{73}, C_{77}$) strictly dominating both Hales's $D=2$ bound and the squared $D=4$ family.
+Erd\H{o}s Problem~\#142 and Erd\H{o}s Problem~\#160 themselves remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Epistemic Scope}
+
+Erd\H{o}s Problem~\#142 (the Erd\H{o}s--Tur\'an conjecture on arithmetic progressions \cite{ErdosTuran1936,BloomErdosProblems}) asks whether every set $A \subseteq \N$ satisfying $\sum_{a \in A} 1/a = \infty$ contains arbitrarily long arithmetic progressions, or quantitatively whether $r_k(N) = o(N/\log N)$ for all $k \ge 3$. While Szemer\'edi's theorem \cite{Szemeredi1975} establishes $r_k(N) = o(N)$ and Kelley--Meka \cite{KelleyMeka2023} dramatically sharpened $r_3(N)$ to $N \exp(-c(\log N)^{1/12})$, the general $k \ge 4$ threshold and numerous adjacent extremal, non-abelian, Ramsey-coloring, and zero-error capacity frontiers remain intensely active.
+
+In our companion sweep \cite{Donahue2026TenFrontiers}, we formalized structural identities, finite extremals, and barrier theorems across ten battlespace frontiers of Erd\H{o}s~\#142 in zero-Mathlib Lean~4.36.0. The present work advances that program along two orthogonal axes: first, by formalizing complete, \emph{unconditional} asymptotic analytic and combinatorial theorems from scratch without Mathlib (Regularity, Triangle Removal, Solymosi Corners, Quantitative Roth $O(N/\log\log N)$, Behrend 1946, Bertrand's Postulate, and the sub-square-root $N^{1/4+\varepsilon}$ coloring bound for Erd\H{o}s~\#160); and second, by closing exact finite extremals and establishing infinite and high-dimensional packing records via pure-kernel proof certificates checked without \code{native\us decide}.
+
+\begin{remark}[Honest Epistemic Boundaries and AI-Assistance Disclosure]
+Neither Erd\H{o}s Problem~\#142 nor Erd\H{o}s Problem~\#160 is resolved by this manuscript. Our theorems are partitioned cleanly into:
+\begin{itemize}
+  \item \textbf{Class~A (Open finite brackets closed):} exact $r_3^{\mathrm{prog}}(\Heis(\F_5)) = 25$, exact $c_3(\Z/3\Z) = 18$, and exact $M_{\mathrm{MF}}(4) = 13$.
+  \item \textbf{Class~B (New explicit / infinite constructions):} unified all-$C_{4k+1}$ ($k \ge 4$) $D=4$ Shannon capacity infinite family, explicit zero-Mathlib $r_3(N) \le 2080 N/\log_2\log_2 N$, and unconditional $h(N) \le N^{1/4+\varepsilon}$ for Erd\H{o}s~\#160.
+  \item \textbf{Class~C (Consecutive finite closures \& records):} five consecutive Paley--S\'ark\"ozy exact closures ($p \in \{449, 457, 461, 509, 521\}$) and three $D=8$ Shannon capacity records ($C_{69}, C_{73}, C_{77}$).
+  \item \textbf{Class~E (Landmark theorems formalized zero-Mathlib):} Szemer\'edi Regularity, Ruzsa--Szemer\'edi Triangle Removal, Solymosi Corners, Qualitative Roth, Behrend 1946, Bertrand's Postulate, and 5-AP $U^4$ Generalized von Neumann over $\F_7^n$.
+\end{itemize}
+This work has not undergone external peer review. Proof engineering, certificate synthesis, oracle development, and manuscript preparation used AI assistance (Antigravity / Gemini) under the direction and verification of Alexander Stephen Donahue; mathematical soundness rests entirely on the Lean~4.36.0 kernel, independent replay via \code{leanchecker --fresh}, and an AST-audited zero-float Python verification oracle.
+\end{remark}
+
+\section{Zero-Mathlib Analytic Core and Pillar~1: Regularity, Removal, Corners, and Qualitative Roth}
+
+All analytic estimates in the repository avoid floating-point arithmetic and external libraries by constructing an exact ordered field of fractions \code{QRat}, Gaussian rationals \code{QGauss}, exact Cauchy--Schwarz inequalities, and exact integer square-root approximations inside the module \code{UncondCrowns/\allowbreak RatCore.lean} (1{,}261~lines, 87~theorems).
+
+\subsection{Weighted Szemer\'edi Regularity and Ruzsa--Szemer\'edi Removal}
+
+The graph regularity and removal proofs live in the module \code{UncondCrowns/\allowbreak SzemerediRegularityAndRemoval.lean} (3{,}311~lines, 64~theorems), where a finite simple graph on $n$ vertices is represented by \code{FinGraph n} with a symmetric irreflexive adjacency predicate. For a partition $P : \mathrm{Fin}\,n \to \mathrm{Fin}\,m$, we define the exact rational energy index $\mathcal{E}(P) = \sum_{i,j} |V_i||V_j| d(V_i, V_j)^2 \in [0, n^2]$ and prove weighted Titu / variance-boost lemmas showing that any $(1/K)$-irregular pair forces a strict energy increment $\ge |V_i||V_j| / K^4$. Iterating at most $K^5$ simultaneous refinements yields:
+
+\begin{theorem}[Unconditional Weighted Szemer\'edi Regularity Lemma]\label{thm:reg}
+Formalized as \code{szemeredi\us weighted\us regularity\us lemma}. For all $K > 0$, $m_0 > 0$, $n > 0$, and every graph $G$ on $\mathrm{Fin}\,n$, there exist $m$ and $P : \mathrm{Fin}\,n \to \mathrm{Fin}\,m$ such that $1 \le m \le \mathrm{regTower}(K^5, m_0)$, every part satisfies $|P^{-1}(i)| \le \lfloor n/m_0 \rfloor + 1$, and
+\[
+  K \cdot \mathrm{irregWeight}(G, K, P) < n^2.
+\]
+\end{theorem}
+
+Combining Theorem~\ref{thm:reg} with the formalized Triangle Counting Lemma (\code{triangle\us counting\us lemma}, certifying $(K-2)|U||V||W| \le K^4 \cdot \mathrm{orderedTrianglesIn}(G, U, V, W)$ across any $(1/K)$-regular triple of density $\ge 2/K$), we delete edges between irregular, sparse, or small parts to obtain the Ruzsa--Szemer\'edi Triangle Removal Lemma \cite{Szemeredi1978,RuzsaSzemeredi1978}:
+
+\begin{theorem}[Ruzsa--Szemer\'edi Triangle Removal]\label{thm:removal}
+Formalized as \code{ruzsa\us szemeredi\us triangle\us removal}. For every integer $D > 0$, there exists an explicit positive integer $\mathrm{removalInvEta}(D) > 0$ such that for every $n > 0$ and every graph $G$ on $\mathrm{Fin}\,n$, if $\mathrm{removalInvEta}(D)\cdot \mathrm{orderedTriangles}(G) < n^3$, then there exists a triangle-free subgraph $H \subseteq G$ satisfying
+\[
+  D \cdot \bigl|E(G) \setminus E(H)\bigr| < n^2.
+\]
+\end{theorem}
+
+\subsection{Solymosi 2D Corners and Qualitative Roth}
+
+Applying Theorem~\ref{thm:removal} to the tripartite Cayley-line incidence graph of Solymosi \cite{Solymosi2003} over an arbitrary finite abelian group \code{FinAbGroup N} yields the Ajtai--Szemer\'edi Corners Theorem \cite{AjtaiSzemeredi1974} and Roth's qualitative 3-AP theorem \cite{Roth1953}:
+
+\begin{theorem}[Solymosi 2D Corners and Qualitative Roth]\label{thm:solymosi}
+For every integer $D > 0$, there exists $N_0 \in \N$ such that for all $N \ge N_0$:
+\begin{enumerate}
+  \item (\code{solymosi\us 2d\us corners\us abelian\us sublinear}) For every finite abelian group $G$ of order $N$ and every corner-free $A \subseteq G \times G$, $D \cdot |A| < N^2$ (with explicit corollaries for $\Z/N\Z$ and $[0, N)^2$).
+  \item (\code{roth\us 3ap\us all\us abelian\us sublinear}, \code{roth\us 3ap\us integers\us sublinear}) For every 3-AP-free $A \subseteq G$ (or $A \subseteq [0, N)$), $D \cdot |A| < N$.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+
+\section{Pillar~2: Unconditional Quantitative Roth and Behrend's 1946 Lower Bound}
+
+To break free from tower-type regularity bounds completely without Mathlib, the module \code{UncondCrowns/\allowbreak QuantitativeRothAndBehrend.lean} (4{,}678~lines, 112~theorems) formalizes both halves of the classical quantitative 3-AP sandwich.
+
+\subsection{Behrend's Sphere Construction (1946)}
+
+Embedding $[0, M)^d$ into $[0, B^d)$ via base-$B$ digit expansion ($2M \le B$) prevents carry interactions in $a + c = 2b$; strict convexity of the squared Euclidean norm $\sum_{j=0}^{d-1} x_j^2$ forbids any nontrivial 3-AP on a fixed integer sphere (\code{behrend\us sphere\us 3ap\us free}). Choosing optimal integer parameters $d$ and $M$ from $\lfloor \sqrt{\log_2 N} \rfloor$ and applying exact finite pigeonhole yields Behrend's bound \cite{Behrend1946}:
+
+\begin{theorem}[Unconditional Behrend 1946 Lower Bound]\label{thm:behrend}
+Formalized as \code{behrend\us 1946\us lower\us bound}. For every integer $N \ge 16$, there exists a 3-AP-free subset $A \subseteq [0, N)$ such that
+\[
+  N \le |A| \cdot \left(2^{4\lfloor\sqrt{\log_2 N}\rfloor + 3}\,\lfloor\sqrt{\log_2 N}\rfloor\right).
+\]
+\end{theorem}
+
+\subsection{Exact Gaussian-Rational Fourier Analysis and Quantitative Roth}
+
+Classical proofs of Roth's quantitative theorem \cite{Roth1953} require complex exponentials $e(k/P)$ and trigonometric approximations. To keep our proof 100\% algebraic and zero-Mathlib, we construct exact rational approximations to primitive $2^k$-th roots of unity on the unit circle $x^2 + y^2 = 1$ in \code{QGauss} via iterated stereographic half-angle bisection (\code{stereoHalfAngle}, \code{exists\us qgauss\us root\us 2pow}), proving exact period error bounds (\code{root\us period\us err}) and geometric-series cancellation (\code{root\us geom\us sum\us bound}) purely over $\Q(i)$.
+
+Using this discrete rational Fourier engine, \code{roth\us density\us increment\us step} proves that any 3-AP-free $A \subseteq [0, N)$ of density $\ge 1/D$ with $\sqrt{N} \ge 8192 D^2$ admits a subprogression of length $L$ with a strict density increment. Iterating the density increment step produces an explicit doubly logarithmic upper bound:
+
+\begin{theorem}[Unconditional Quantitative Roth]\label{thm:qroth}
+Formalized as \code{quantitative\us roth\us loglog} and \code{quantitative\us roth\us explicit}.
+\begin{enumerate}
+  \item For all $D \ge 1$ and $N \ge 2^{2^{1040 D}}$, every 3-AP-free $A \subseteq [0, N)$ satisfies $D \cdot |A| < N$.
+  \item For every $N \ge 1$ and every 3-AP-free $A \subseteq [0, N)$,
+  \[
+    |A| \cdot \lfloor\log_2\lfloor\log_2 N\rfloor\rfloor \le 2080\, N.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+
+\section{Pillar~3: Additive-Energy Sifting, Congrua, \texorpdfstring{$\Z[\zeta_7]$}{Z[zeta\_7]}, and 5-AP \texorpdfstring{$U^4$}{U4} GvN over \texorpdfstring{$\F_7^n$}{F\_7\^{}n}}
+
+In \code{UncondCrowns/\allowbreak Dec2026PreprintsAndF7U4.lean} (1{,}659~lines, 73~theorems), we formalize four algebraic and analytic building blocks targeting the $k \ge 4$ higher-order Fourier frontier (F04/F07):
+\begin{enumerate}
+  \item \textbf{Physical-Space Sifting Extraction} (\code{leng\us milicevic\us sifting\us extract}): For any $f : G \to \Z$ on a finite abelian group of order $N > 0$ and any $k \ge 0$, if $M \le \mathrm{kmMoment}(G, f, k+1)$, there exists a shift tuple $d \in G^k$ satisfying $M \le N^k \bigl(\sum_x \Delta_d f(x)\bigr)^2$.
+  \item \textbf{Square Energy \& Rudin Bounds} (\code{cushman\us glidewell\us square\us energy\us id}, \code{rudin\us sqrt\us from\us energy}, \code{congruum\us div\us 24}): Establishes the equivalence $k_1 + k_2 = k_3 + k_4 \iff x_1^2 + x_2^2 = x_3^2 + x_4^2$ for squares in an arithmetic progression, proves $|S|^2 \le 2 N B$ whenever $E(S) \le B|S|^2$, and certifies $24 \mid d$ for any integer square 3-AP $(x^2, y^2, z^2)$ with $\gcd(y, 6) = 1$.
+  \item \textbf{Exact Cyclotomic Ring $\Z[\zeta_7]$} (\code{Zeta7}): Defines exact integer arithmetic in $\Z[\zeta_7]$ modulo $1 + \zeta_7 + \cdots + \zeta_7^6 = 0$, proving positive-definiteness of $\mathrm{Tr}(z\bar{z})$ and exact character orthogonality (\code{pow7\us orthog}).
+  \item \textbf{5-AP $U^4$ Generalized von Neumann Theorem} (\code{gvn\us 5ap\us u4}, \code{f7\us 5ap\us gvn\us u4}, \code{f7\us cubic\us trilinear\us polarization}): Iterates four explicit Cauchy--Schwarz elimination steps (\code{step\us elim\us 5} through \code{step\us elim\us 2}) following Gowers \cite{Gowers2001} over arbitrary finite abelian groups with invertible $2$ and $3$, and specializes via explicit base-7 vector group arithmetic (\code{f7VecGroup n}) to $\F_7^n$:
+\end{enumerate}
+
+\begin{theorem}[5-AP $U^4$ Generalized von Neumann over $\F_7^n$]\label{thm:u4}
+Formalized as \code{f7\us 5ap\us gvn\us u4}. For every $n \in \N$ and all functions $f_0, f_1, f_2, f_3, f_4 : \F_7^n \to \Z$ with $|f_j(x)| \le 1$ for $0 \le j \le 3$,
+\[
+  \Lambda_5(f_0, f_1, f_2, f_3, f_4)^{16} \le (7^n)^{27} \cdot \|f_4\|_{U^4(\F_7^n)}^{16}.
+\]
+\end{theorem}
+
+\FloatBarrier
+
+\section{Pillar~4: Zero-Mathlib Bertrand's Postulate and Unconditional Erd\H{o}s~\#160 Sub-Square-Root Coloring}
+
+Erd\H{o}s Problem~\#160 \cite{BloomErdosProblems} asks for the minimum number $h(N)$ of colors required to color $\{1, \dots, N\}$ so that every non-trivial 4-term arithmetic progression receives at least three distinct colors. While trivial constructions achieve $O(\sqrt{N})$, recent breakthroughs (combining cubic-norm colorings over finite fields with dyadic-bucket Behrend colorings) establish $h(N) \le N^{1/4 + o(1)}$.
+
+In \code{UncondCrowns/\allowbreak Erdos160SubSqrtColoring.lean} (3{,}587~lines, 67~theorems), we deliver a complete, zero-Mathlib, all-$N$ machine-checked proof of $h(N) \le N^{1/4+\varepsilon}$ via four modular components:
+\begin{enumerate}
+  \item \textbf{Irreducible Cubics and Anisotropic Norm over $\F_p$:} For every $p \ge 2$, \code{exists\us irreducible\us cubic\us fp} constructs a monic cubic $t^3 + c_2 t^2 + c_1 t + c_0 \in \F_p[t]$ with no root in $\F_p$ (counting reducible monic cubics via finite surjectivity). Its companion-matrix determinant \code{norm3} is proved multiplicative and anisotropic (\code{cubic\us norm\us anisotropic}), powering \code{shidong\us 27p\us coloring\us no\us abba}: a $27p$-coloring of $[0, p^4)$ forbidding every $ABBA$-pattern 4-AP.
+  \item \textbf{Dyadic-Bucket Behrend Elimination:} \code{dyadic\us bucket\us behrend\us only\us abba} constructs a coloring of $[0, B^d)$ using $(16(\lfloor\log_2 B\rfloor + 1))^d (d B^2 + 1)$ colors such that any 4-AP receiving at most two colors \emph{must} have the $ABBA$ pattern.
+  \item \textbf{Product Coloring:} Taking the Cartesian product of the two colorings (\code{erdos160\us prime\us product\us coloring}) forces every non-trivial 4-AP in $[0, N)$ ($N \le \min(p^4, B^d)$) to receive at least three distinct colors.
+  \item \textbf{Zero-Mathlib Bertrand's Postulate:} To guarantee a prime $p \approx N^{1/4}$ for \emph{every} large $N$ without external imports, we formalize Erd\H{o}s's 1932 elementary proof \cite{Erdos1932Bertrand}: $\prod_{p \le n} p \le 4^n$ (\code{primorial\us le\us pow4}), Legendre's $p$-adic valuation formula (\code{legendre\us formula}), exact valuation bounds on $\binom{2n}{n}$ (\code{erdos\us choose\us padic\us bounds}), and full \code{bertrand\us postulate} ($\forall n \ge 1, \exists p$ prime, $n < p \le 2n$).
+\end{enumerate}
+
+\begin{theorem}[Unconditional Sub-Square-Root Coloring for Erd\H{o}s~\#160]\label{thm:e160}
+Formalized as \code{erdos160\us all\us N\us quarter\us plus\us little\us o}. For every positive integer $q \ge 1$, there exists $N_0 \in \N$ such that for every $N \ge N_0$, there exist $K \in \N$ and a coloring $c : \mathrm{Fin}\,N \to \mathrm{Fin}\,K$ assigning at least three distinct colors to every non-trivial 4-AP in $[0, N)$, with
+\[
+  K^{4q} \le N^{q + 4} \qquad\bigl(\text{equivalently, } K \le N^{1/4 + 1/q}\bigr).
+\]
+\end{theorem}
+
+\FloatBarrier
+
+\section{Pillar~5: Exact Open Extremals, Five Paley Closures Crossing \texorpdfstring{$p=500$}{p=500}, and Shannon Capacity Crowns}
+
+Pillar~5 resolves three previously open finite extremal brackets, completes five consecutive Paley--S\'ark\"ozy exact closures crossing $p=500$, and establishes both a unified all-$C_{4k+1}$ infinite $D=4$ Shannon capacity family and three $D=8$ world records---all verified strictly inside Lean's pure kernel (\code{decide +kernel}, zero \code{native\us decide}).
+
+\subsection{Exact Non-Abelian Heisenberg Extremal \texorpdfstring{$r_3^{\mathrm{prog}}(\Heis(\F_5)) = 25$}{r\_3\^{}prog(Heis\_3(F\_5)) = 25}}
+
+In \cite{Donahue2026TenFrontiers}, we proved $25 \le r_3^{\mathrm{prog}}(\Heis(\F_5)) \le 30$, where $\Heis(\F_5) = (\F_5^3, \cdot)$ has group law $(x_1, y_1, z_1)\cdot(x_2, y_2, z_2) = (x_1+x_2, y_1+y_2, z_1+z_2+x_1 y_2)$ and a progressive 3-AP is $(g, gd, gd^2)$ with $d \neq e$. Here, \code{HeisF5Core.lean}, parallel \code{HeisF5Rep0.lean}/\code{HeisF5Rep1.lean}, and \code{HeisF5Exact25.lean} close this bracket completely:
+
+\begin{theorem}[Exact $r_3^{\mathrm{prog}}(\Heis(\F_5)) = 25$]\label{thm:heis}
+Formalized as \code{exact\us r3\us prog\us heis\us f5\us eq\us 25}. The explicit anisotropic section $W = \{(x, y, x^2 + 3xy + 2y^2) : x, y \in \F_5\}$ is progressive-3-AP-free of size $25$, and every progressive-3-AP-free subset $A \subseteq \Heis(\F_5)$ satisfies $|A| \le 25$.
+\end{theorem}
+
+\begin{proof}[Proof architecture]
+Every coset slice $x = x_0$ is isomorphic to $\F_5^2$ with all 6 parallel line directions forming progressive 5-APs, hence at most 2 points per line (\code{heis5\us slice\us line\us le\us 2}) and at most 6 points per slice. If $|A| \ge 26$, some slice has size~6; left multiplication by $(x_0, 0, 0)$ (accounting for the Heisenberg cocycle twist $(y, z) \mapsto (y, z + x_0 y)$) moves it to slice~0. Exhaustive row-by-row classification (\code{checkAllRowsFrom01\us ok}) shows every 6-cap in $\F_5^2$ lies in one of exactly two orbits under the affine automorphism group $\Phi_{a,b,s,t_y,t_z}$ (\code{rep0List} and \code{rep1List}). Since $|A| \ge 26$ and each slice has $\le 6$ points, slice~1 is non-empty; applying the pointwise-slice-0-fixing automorphism $\sigma_{u,t}(x,y,z) = (x, y + ux, z + tx + 3u\binom{x}{2})$ normalizes $(1, 0, 0) \in A$. Two pure-kernel 3-partner refutation streams (\code{heisF5Stream0}: 7{,}659~nodes, max depth~57; \code{heisF5Stream1}: 7{,}739~nodes, max depth~55) then refute any extension of size $\ge 20$ across slices $1,2,3,4$ via parallel-line-cover bounds (\code{sliceCount\us le\us lineUB}).
+\end{proof}
+
+\subsection{Exact 3D Corners \texorpdfstring{$c_3(\Z/3\Z) = 18$}{c\_3(Z/3Z) = 18} and 4-AP Maker--Breaker \texorpdfstring{$M_{\mathrm{MF}}(4) = 13$}{M\_MF(4) = 13}}
+
+In \code{UncondCrowns/\allowbreak ExactOpenExtremalsAndRecords.lean} (2{,}494~lines, 64~theorems):
+\begin{itemize}
+  \item \textbf{Exact 3D Corners (\code{exact\us 3d\us corners\us z3\us eq\us 18}):} Witness masks $(63, 504, 455)$ realize an 18-point 3D-corner-free subset of $(\Z/3\Z)^3$. Cyclic layer shift (\code{corner3DFree\us layer\us shift}) normalizes layer~0 to achieve the maximum slice size, and a precomputed 9-bit compatibility table refutes every triple of layer masks summing to $\ge 19$.
+  \item \textbf{Exact 4-AP Maker--Breaker (\code{exact\us maker\us breaker\us 4ap\us mf\us eq\us 13}):} Modeling Maker--Breaker positional games \cite{Beck1981} on 4-APs via inductive game-tree predicates \code{BreakerWins4} and \code{MakerWins4}, we prove a universal pairing-strategy soundness theorem (\code{breakerWins4\us of\us pairing}), certify \code{BreakerWins4 12 0 0 true} via a 62-node pairing-leaf tree (\code{mb4Tree12}), and certify \code{MakerWins4 13 0 0 true} via a 1{,}153-move ascending Maker strategy stream (\code{mb4Stream13}).
+\end{itemize}
+
+\subsection{Five Consecutive Paley--S\'ark\"ozy Closures Crossing \texorpdfstring{$p = 500$}{p = 500}}
+
+Extending our consecutive Paley--S\'ark\"ozy sweep ($p \le 433$) from \cite{Donahue2026TenFrontiers} across the $p = 500$ barrier with zero gaps, \code{PaleyColorCore.lean} introduces a pure-kernel certificate architecture eliminating call-by-name \code{isQRBool} re-evaluation and in-kernel greedy search:
+(i)~an explicit literal depth-10 \code{BoolTree} certified exact against \code{qrList p} in $O(p)$ lookups (\code{checkQRTreeExact});
+(ii)~one-sided Paley adjacency symmetry certified by an explicit witness $\sqrt{-1} \bmod p$ (\code{isQR\us absDiff\us iff}); and
+(iii)~zero-\code{List.erase} base-16 packed vertex-coloring refutation streams (\code{verifyColorRefute\us sound}).
+Split across three parallel modules (\code{PaleyPrimes449to461}, \code{PaleyPrime509}, \code{PaleyPrime521}), all five primes verify in 33--38~seconds each (Table~\ref{tab:paley}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Five consecutive Paley--S\'ark\"ozy exact closures crossing $p=500$ (F07/S3).}
+\label{tab:paley}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$p$ & QNR $g$ & $\sqrt{-1}\bmod p$ & $\alpha(P_p)$ & Nodes & Build time & Lean Theorem \\
+\midrule
+449 & 3 & 67  & 9  & 1{,}288 & \multirow{3}{*}{38\,s (joint)} & \code{paley\us 449\us exact} \\
+457 & 5 & 109 & 11 & 565     & & \code{paley\us 457\us exact} \\
+461 & 2 & 48  & 11 & 476     & & \code{paley\us 461\us exact} \\
+509 & 2 & 208 & 9  & 3{,}086 & 33\,s & \code{paley\us 509\us exact} \\
+521 & 3 & 235 & 9  & 3{,}157 & 35\,s & \code{paley\us 521\us exact} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Unified ALL-\texorpdfstring{$C_{4k+1}$}{C\_\{4k+1\}} \texorpdfstring{$D=4$}{D=4} Shannon Capacity Family and \texorpdfstring{$D=8$}{D=8} World Records}
+
+For odd cycles $C_n$, Shannon \cite{Shannon1956} and Hales \cite{Hales1973} established $\alpha(C_{4k+1}^{\boxtimes 2}) = 4k^2 + k$. Using our cyclic quotient packings (\code{cyclic\us quotient\us packing\us d4} and \code{cyclic\us quotient\us packing\us d8}) in \code{ExactOpen\allowbreak Extremals\allowbreak AndRecords.lean} together with a depth-13 binary range checker (\code{checkWideTree}), we obtain:
+
+\begin{theorem}[Unified $C_{4k+1}$ $D=4$ Family and $D=8$ Records]\label{thm:shannon}
+\leavevmode
+\begin{enumerate}
+  \item (\code{shannon\us c4k1\us d4\us infinite\us family}) For \emph{every} integer $k \ge 4$ (covering all four residue classes of $4k+1 \bmod 16$),
+  \[
+    \alpha\bigl(C_{4k+1}^{\boxtimes 4}\bigr) \ge \bigl(k^2 + \lfloor k/4 \rfloor\bigr)(4k+1)^2 > (4k^2 + k)^2 = \alpha\bigl(C_{4k+1}^{\boxtimes 2}\bigr)^2.
+  \]
+  \item In dimension $D = 8$, explicit cyclic quotient packings (\code{c69\us shannon\us d8\us world\us record}, \code{c73\us shannon\us d8\us world\us record}, and \code{c77\us shannon\us d8\us world\us record}) beat \emph{both} Hales's $D=2$ bound and the squared $D=4$ family above (Table~\ref{tab:shannon}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Kernel-certified $D=8$ Shannon capacity records strictly beating both $D=2^4$ and $D=4^2$.}
+\label{tab:shannon}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Cycle $C_n$ & $M_4$ & $M_8$ & Certified $\alpha(C_n^{\boxtimes 8}) \ge$ & Beats $(M_4 n^2)^2$ & $\Theta(C_n) \ge$ \\
+\midrule
+$C_{69}$ & 293 & 85{,}922  & 1{,}947{,}604{,}370{,}562 & Yes & 34.370637906392 \\
+$C_{73}$ & 328 & 107{,}748 & 3{,}059{,}853{,}671{,}268 & Yes & 36.367427545004 \\
+$C_{77}$ & 365 & 133{,}498 & 4{,}692{,}860{,}667{,}418 & Yes & 38.364514579427 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Lean~4 Verification Architecture and Independent Audits}
+
+Table~\ref{tab:arch} summarizes the zero-Mathlib Lean~4.36.0 \cite{deMoura2021Lean4} codebase structure. All files compile with \code{autoImplicit = false} and \code{warningAsError = true}, with zero \code{sorry}, zero \code{admit}, zero \code{native\us decide}, and zero custom axioms.
+
+\paragraph{Multi-layer audit.}
+(1)~\code{VerifyAxioms.lean} audits all 50~headline and Palomar solution declarations via \code{\#print axioms}; every declaration depends strictly on \code{[propext, Classical.choice, Quot.sound]} with zero compiler-trust axioms.
+(2)~Both \code{lake env leanchecker --fresh Solution} and \code{lake env leanchecker UncondCrowns} exit with status~0, independently replaying every proof term in a fresh kernel environment.
+(3)~The standalone Python oracle \code{scripts/verify\us uncond\us crowns.py --tamper-test} self-audits its own AST for zero floating-point literals, zero \code{float()} calls, and zero \code{ast.Div} nodes; verifies exact checks and adversarial negative controls across all five pillars (including all 100 possible 26th-point additions to the $\Heis(\F_5)$ witness); scans all Lean source files for forbidden keywords; and confirms live rejection of a tampered false theorem by the Lean~4.36.0 kernel.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Zero-Mathlib Lean~4.36.0 codebase inventory (20~files, 20{,}179~lines, 1{,}167~declarations).}
+\label{tab:arch}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Module & Lines & Thms & Defs \\
+\midrule
+\code{UncondCrowns/RatCore.lean} & 1{,}261 & 87 & 34 \\
+\code{UncondCrowns/SzemerediRegularityAndRemoval.lean} & 3{,}311 & 64 & 25 \\
+\code{UncondCrowns/QuantitativeRothAndBehrend.lean} & 4{,}678 & 112 & 9 \\
+\code{UncondCrowns/Dec2026PreprintsAndF7U4.lean} & 1{,}659 & 73 & 34 \\
+\code{UncondCrowns/Erdos160SubSqrtColoring.lean} & 3{,}587 & 67 & 23 \\
+\code{UncondCrowns/ExactOpenExtremalsAndRecords.lean} & 2{,}494 & 64 & 69 \\
+\code{UncondCrowns/PaleyColorCore.lean} + 4~Paley files & 907 & 14 & 212 \\
+\code{UncondCrowns/HeisF5Core.lean} + 4~Heis files & 1{,}977 & 38 & 225 \\
+Root + Palomar (\code{UncondCrowns}, \code{Challenge}, \code{Solution}, \code{VerifyAxioms}) & 305 & 9 & 8 \\
+\midrule
+\textbf{Total (20~files)} & \textbf{20{,}179} & \textbf{528} & \textbf{639} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\small\begin{raggedright}
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{raggedright}}
+
+\end{document}

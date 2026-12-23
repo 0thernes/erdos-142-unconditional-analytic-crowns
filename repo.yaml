@@ -1,0 +1,17 @@
+schema_version: "1.0"
+repo: "0thernes/erdos-142-unconditional-analytic-crowns"
+version: "1.0.0"
+author: "Alexander Stephen Donahue"
+orcid: "0009-0006-8168-9648"
+affiliation: "Independent Researcher, Spokane, WA, USA"
+license: "Apache-2.0"
+lean_toolchain: "leanprover/lean4:v4.36.0"
+mathlib: false
+frontiers:
+  - F1
+  - F4
+  - F7
+  - F10
+  - F11
+  - F12
+erdos_142_status: "OPEN"
