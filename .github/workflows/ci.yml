@@ -39,8 +39,11 @@ jobs:
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
-      - name: Build entire UncondCrowns, Challenge, Solution, and VerifyAxioms
-        run: lake build UncondCrowns Challenge Solution VerifyAxioms
+      - name: Build entire UncondCrowns, Challenge, Solution, and VerifyAxioms (serial HeisF5Rep0/Rep1 to stay within runner RAM)
+        run: |
+          lake build UncondCrowns.HeisF5Rep0
+          lake build UncondCrowns.HeisF5Rep1
+          lake build UncondCrowns Challenge Solution VerifyAxioms
       - name: Audit #print axioms strictly within [propext, Classical.choice, Quot.sound]
         run: |
           lake env lean VerifyAxioms.lean > /tmp/axioms_out.txt
