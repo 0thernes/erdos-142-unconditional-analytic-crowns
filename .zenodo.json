@@ -1,0 +1,37 @@
+{
+  "title": "Unconditional Analytic, Preprint, Sub-Square-Root, and Exact Extremal Crowns for Erdos Problem #142 in Zero-Mathlib Lean 4",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-23",
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "description": "Zero-Mathlib, zero-floating-point Lean 4.36.0 formalization (20 files, 20,179 lines, 1,167 decls / 528 theorems, 50/50 audited declarations strictly within [propext, Classical.choice, Quot.sound], Ubuntu lake env leanchecker --fresh Solution & UncondCrowns exit 0 in CI #51302814165, AST zero-float zero-ast.Div Python oracle + live Lean kernel tamper rejection, 8-page 0-warning 0-overfull AMS-LaTeX preprint) establishing five unconditional pillars across six Erdős #142 frontiers: (1) zero-Mathlib weighted Szemeredi Regularity Lemma, Triangle Counting Lemma, Ruzsa-Szemeredi Triangle Removal, Solymosi 2D Corners over arbitrary finite abelian groups, cyclic groups, and integer grids, and qualitative Roth over all finite abelian groups and Z; (2) zero-Mathlib unconditional Behrend (1946) sphere lower bound for all N>=16 (N <= |A| * 2^(4*isqrt(log2 N)+3)*isqrt(log2 N)) paired with unconditional Gaussian-rational stereographic Fourier Quantitative Roth |A|*log2(log2 N) <= 2080*N for all N>=1 (double-exponential threshold 2^(2^(1040*D)), 15.7x tighter exponent constant than 0TH-2026-088); (3) Leng-Milicevic physical sifting extraction, Cushman-Glidewell square energy identity, Rudin sqrt(2NB) bound, Congruum 24|d, exact cyclotomic ring Z[zeta_7], and 5-AP U^4 Generalized von Neumann over scale-2/3-invertible FinAbGroup and F_7^n; (4) zero-Mathlib Erdos (1932) proof of Bertrand's Postulate (primorial <= 4^n, Legendre formula, forall n>=1 exists prime n < p <= 2n) combined with F_p irreducible cubic norm colorings (Shi-Dong 27p) and dyadic-bucket Behrend ABBA elimination to prove unconditionally for ALL N that Erdos Problem #160 admits sub-square-root colorings h(N) <= N^(1/4 + eps) (forall q>=1, exists N0, forall N>=N0, exists K, K^(4q) <= N^(q+4)); and (5) exact pure-kernel closure r_3^prog(Heis_3(F_5)) = 25 (closing 0TH-2026-084's 25..30 bracket via 2-orbit slice-6 classification, pointwise-slice-0-fixing sigma_{u,t}, and dual 3-partner refutation streams), exact 4-AP Maker-Breaker Maker-first threshold M_MF(4) = 13 (universal pairing-strategy soundness + 62-node Breaker tree on N=12 + 1,153-move Maker stream on N=13), and a literal-tree base-16 packed vertex-coloring refutation engine (PaleyColorCore) independently cross-checking Paley p=449..521, c_3(Z/3Z)=18, and C_{4k+1} D=4 & C_69/C_73/C_77 D=8 Shannon records without double-counting prior registrations. AI-assisted independent research; not externally peer reviewed. Erdős Problem #142 remains open.",
+  "keywords": [
+    "Erdős Problem #142",
+    "progression-free sets",
+    "additive combinatorics",
+    "Lean 4",
+    "formal verification",
+    "0thernes 0TH-2026-091"
+  ],
+  "notes": "Master Research Archive ID: 0TH-2026-091 (https://github.com/0thernes/0thernes-research-archive). Independent research preprint; not externally peer reviewed; AI-assisted under human direction.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0thernes/erdos-142-unconditional-analytic-crowns/releases/tag/v1.0.0",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://archive.softwareheritage.org/swh:1:snp:0c45beb9d709bf8fa6d744e1ada4729feea6f12a",
+      "relation": "isIdenticalTo",
+      "resource_type": "software"
+    }
+  ]
+}
